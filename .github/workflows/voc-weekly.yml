@@ -1,0 +1,22 @@
+# Weekly VoC pipeline (Requirement 1.2)
+# Runs every Monday at 09:00 UTC. Add OPENAI_API_KEY (or OPENCLAW_*) to repo secrets.
+name: VoC Weekly Pipeline
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run weekly VoC pipeline
+        run: python scripts/run_weekly.py
+        env:
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL || 'https://api.openai.com/v1' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

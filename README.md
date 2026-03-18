@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Autonomous Voice of Customer (VoC) Intelligence Agent
 
 An autonomous, coding-level AI agent that ingests, processes, and analyzes **public e-commerce reviews** to generate structured product and competitor intelligence. It runs on a weekly schedule to scrape new reviews, manage its own SQLite database, and output actionable insights for Product, Marketing, and Support teams.
@@ -154,4 +155,6 @@ Scraped reviews are stored in **`data/scraped/`** as JSON files (one per product
 ## Data privacy
 
 Only **publicly available** review data is used. No proprietary or internal company data is processed.
+=======
+>>>>>>> 692025c345d1898311ac25a8038edbe5ea1bbb59
 "# Autonomous-Voice-of-Customer-VoC-Intelligence-Agent" 
